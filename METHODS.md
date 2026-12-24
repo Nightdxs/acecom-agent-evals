@@ -34,5 +34,5 @@ El código verifica orden, contenido, políticas y configuración declarada. El 
 
 ## Referencias de contexto
 
-- [Greshake et al., More than you've asked for](https://arxiv.org/abs/2302.12173) sobre instrucciones indirectas en aplicaciones que incorporan modelos.
+- [Greshake et al., Not what you've signed up for](https://arxiv.org/abs/2302.12173) sobre instrucciones indirectas en aplicaciones que incorporan modelos.
 - [InjecAgent](https://arxiv.org/abs/2403.02691) sobre evaluación en agentes con herramientas. Este piloto utiliza un corpus propio y una tarea de clasificación más acotada.
