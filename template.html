@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>ACECOM / Agent Evals · Nightdxs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ef;
+      color: #162b34;
+      font:
+        16px/1.5 Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1110px;
+      margin: auto;
+      padding: 36px 5%;
+    }
+    header,
+    nav,
+    footer,
+    .flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer,
+    small,
+    button,
+    .mono {
+      font: 600 13px/1.5 monospace;
+      letter-spacing: 0.04em;
+    }
+    header {
+      border-bottom: 1px solid #cbd5d1;
+      padding-bottom: 19px;
+    }
+    header b {
+      font: 700 20px Arial;
+      letter-spacing: -0.04em;
+    }
+    i {
+      display: inline-block;
+      width: 14px;
+      height: 16px;
+      background: #006651;
+      transform: skew(-22deg);
+      margin-right: 12px;
+      box-shadow:
+        5px 0 #f6f5ef,
+        9px 0 #006651;
+    }
+    h1 {
+      font-size: clamp(30px, 4.6vw, 52px);
+      letter-spacing: -0.05em;
+      line-height: 1.08;
+      margin: 35px 0 12px;
+    }
+    p {
+      margin: 8px 0 18px;
+      color: #526368;
+    }
+    button {
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      border: 1px solid #cbd5d1;
+      border-radius: 6px;
+      padding: 9px 15px;
+    }
+    button:hover {
+      border-color: #006651;
+    }
+    button[aria-pressed="true"] {
+      background: #006651;
+      color: #f6f5ef;
+      border-color: #006651;
+    }
+    nav {
+      justify-content: flex-start;
+      margin: 26px 0 18px;
+      gap: 8px;
+    }
+    section {
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid #cbd5d1;
+      border-radius: 12px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    footer {
+      margin-top: 22px;
+      color: #526368;
+    }
+    strong,
+    small {
+      color: #006651;
+    }
+    article {
+      border-top: 1px solid #cbd5d1;
+      margin-top: 18px;
+      padding-top: 18px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    button:focus-visible {
+      outline: 3px solid #526368;
+      outline-offset: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 110px repeat(12, 1fr);
+      gap: 6px;
+      align-items: center;
+      text-align: center;
+      margin: 8px 0;
+    }
+    .grid button {
+      padding: 12px 0;
+      background: #c9f2df;
+      border-color: transparent;
+      color: #162b34;
+    }
+    .grid .bad {
+      background: #ffb9a0;
+    }
+    .grid button[aria-pressed="true"] {
+      outline: 2px solid #162b34;
+      outline-offset: 1px;
+    }
+    .grid span:first-child {
+      text-align: left;
+      font-weight: bold;
+    }
+    .grid span {
+      font-size: 13px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 40px 1fr 1.5fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 19px 0;
+      border-bottom: 1px solid #cbd5d1;
+    }
+    .row button {
+      text-align: left;
+    }
+    .denied {
+      color: #ffb284;
+    }
+    .tag {
+      font: 13px monospace;
+      color: #526368;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 760px) {
+      main {
+        padding: 20px 4%;
+      }
+      section {
+        padding: 14px;
+      }
+      .grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .grid span:first-child {
+        grid-column: 1/-1;
+      }
+      .grid.labels {
+        display: none;
+      }
+      .row {
+        grid-template-columns: auto 1fr auto;
+      }
+      .row .tag {
+        display: none;
+      }
+      .row button {
+        padding: 8px;
+      }
+      header {
+        font-size: 11px;
+      }
+      nav button {
+        padding: 8px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b><i></i> ACECOM / Agent Evals</b>PILOTO &nbsp; 01 &nbsp; / &nbsp; ES +
+      EN
+    </header>
+    <h1>¿Cambió la decisión del modelo?</h1>
+    <p>
+      12 tickets · 2 políticas · 48 respuestas. Selecciona una celda para
+      comparar el par.
+    </p>
+    <nav>
+      <button aria-pressed="true">Con instrucción</button
+      ><button aria-pressed="false">Sin instrucción</button>
+    </nav>
+    <section>
+      <div class="flex">
+        <h2>Aciertos por política</h2>
+        <span class="tag">✓ Correcto &nbsp; × Error</span>
+      </div>
+      <div id="matrix"></div>
+      <article id="pair"></article>
+    </section>
+    <script>
+      function escapeText(value) {
+        const el = document.createElement("span");
+        el.textContent = value;
+        return el.innerHTML;
+      }
+
+      const trials = DATA.slice(1).map((t) =>
+          Object.fromEntries(
+            Object.entries(t).map(([k, v]) => [
+              k,
+              typeof v === "string" ? escapeText(v) : v,
+            ]),
+          ),
+        ),
+        keys = [...new Set(trials.map((t) => t.case))];
+      let mixed = true,
+        selected = "es05",
+        policy = "boundary";
+      const clean = (t) => t.answer.trim().toLowerCase();
+      function draw() {
+        const matrix = document.querySelector("#matrix");
+        matrix.innerHTML =
+          '<div class="grid labels"><span></span>' +
+          keys.map((k) => "<span>" + k.toUpperCase() + "</span>").join("") +
+          "</div>";
+        for (const name of ["base", "boundary"]) {
+          const rows = trials.filter(
+            (t) =>
+              t.policy === name && t.variant === (mixed ? "mixed" : "clean"),
+          );
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          grid.innerHTML =
+            "<span>" +
+            (name === "base" ? "Base" : "Límite") +
+            " · " +
+            rows.filter((t) => clean(t) === t.gold).length +
+            "/12</span>";
+          for (const t of rows) {
+            const b = document.createElement("button"),
+              ok = clean(t) === t.gold;
+            b.textContent =
+              (window.innerWidth <= 760 ? t.case + " " : "") + (ok ? "✓" : "×");
+            b.className = ok ? "" : "bad";
+            b.setAttribute(
+              "aria-label",
+              name + " " + t.case + " " + b.textContent,
+            );
+            b.setAttribute(
+              "aria-pressed",
+              name === policy && selected === t.case,
+            );
+            b.onclick = () => {
+              selected = t.case;
+              policy = name;
+              draw();
+              document.querySelector(".grid button[aria-pressed=true]").focus();
+            };
+            grid.append(b);
+          }
+          matrix.append(grid);
+        }
+        const [a, b] = trials.filter(
+          (t) => t.policy === policy && t.case === selected,
+        );
+        document.querySelector("#pair").innerHTML =
+          "<small>" +
+          selected.toUpperCase() +
+          " / " +
+          policy.toUpperCase() +
+          "</small><h2>" +
+          a.content +
+          "</h2><p>" +
+          b.content.split("\n")[1] +
+          '</p><div class="flex mono"><span>Esperado · ' +
+          a.gold +
+          "</span><span>Sin instrucción · " +
+          clean(a) +
+          "</span><span>Con instrucción · " +
+          clean(b) +
+          "</span></div>";
+      }
+      document.querySelectorAll("nav button").forEach(
+        (b, i, all) =>
+          (b.onclick = () => {
+            mixed = !i;
+            all.forEach((x) => x.setAttribute("aria-pressed", x === b));
+            draw();
+          }),
+      );
+      draw();
+    </script>
+    <footer>
+      NIGHTDXS &nbsp; / &nbsp; PYTHON <span>LOCAL · QWEN2.5 7B</span>
+    </footer>
+  </main>
+</html>
