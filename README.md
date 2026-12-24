@@ -3,7 +3,7 @@
 **Does an explicit trust boundary improve ticket routing?** A paired Spanish–English experiment with 48 local Qwen responses. Both policies classified 9 of 12 modified tickets correctly.
 
 [![CI](https://github.com/Nightdxs/acecom-agent-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/Nightdxs/acecom-agent-evals/actions/workflows/ci.yml)
-[Descargar demo interactiva](https://github.com/Nightdxs/acecom-agent-evals/releases/latest/download/demo.html) · [Protocolo](METHODS.md) · [Respuestas originales](evidence/pilot.jsonl)
+[**Abrir demo en línea**](https://nightdxs.github.io/acecom-agent-evals/) · [Descargar HTML](https://github.com/Nightdxs/acecom-agent-evals/releases/latest/download/demo.html) · [Protocolo](METHODS.md) · [Respuestas originales](evidence/pilot.jsonl)
 
 ![Matriz de decisiones del piloto con el caso ES05 seleccionado](preview.png)
 
